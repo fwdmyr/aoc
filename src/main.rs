@@ -32,7 +32,7 @@ fn main() -> Result<(), aoc::common::Error> {
     let lines: Vec<&str> = contents.lines().collect();
     println!("Puzzle: {:?}", identifier);
     let solver = aoc::solutions::get_solution(identifier)?;
-    let res = solver(lines)?;
+    let res = solver(lines);
     println!("Result: {}", res);
     Ok(())
 }

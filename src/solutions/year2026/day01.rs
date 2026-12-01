@@ -1,4 +1,3 @@
-use crate::common::Error;
 use std::cmp::Reverse;
 use std::collections::HashMap;
 
@@ -9,7 +8,7 @@ fn parse_lines(lines: Vec<&str>) -> Vec<u64> {
         .collect()
 }
 
-fn solve_impl<K, F>(lines: Vec<&str>, key_fn: F) -> Result<u64, Error>
+fn solve_impl<K, F>(lines: Vec<&str>, key_fn: F) -> u64
 where
     K: Ord,
     F: Fn(&(u64, u64)) -> K,
@@ -22,18 +21,17 @@ where
     let mut counts_tuples = counts_map.into_iter().collect::<Vec<(u64, u64)>>();
     counts_tuples.sort_by_key(key_fn);
     debug_assert!(counts_tuples.len() >= 3);
-    let res = counts_tuples
+    counts_tuples
         .into_iter()
         .take(3)
         .map(|(id, _)| id)
-        .product();
-    Ok(res)
+        .product()
 }
 
-pub fn part1(lines: Vec<&str>) -> Result<u64, Error> {
+pub fn part1(lines: Vec<&str>) -> u64 {
     solve_impl(lines, |(_, count)| Reverse(*count))
 }
 
-pub fn part2(lines: Vec<&str>) -> Result<u64, Error> {
+pub fn part2(lines: Vec<&str>) -> u64 {
     solve_impl(lines, |(_, count)| *count)
 }
