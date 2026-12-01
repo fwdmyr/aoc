@@ -19,4 +19,4 @@ pub enum Error {
     NotImplementedError,
 }
 
-pub type SolutionFn = fn(Vec<&str>) -> Result<i64, Error>;
+pub type SolutionFn = fn(Vec<&str>) -> Result<u64, Error>;

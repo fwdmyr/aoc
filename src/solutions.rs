@@ -5,7 +5,8 @@ pub mod year2026;
 #[rustfmt::skip]
 pub fn get_solution(id: Identifier) -> Result<SolutionFn, Error> {
     match id {
-        Identifier { year: 2026, day: 01, part: Part::One, } => Ok(year2026::day01::part1),
+        Identifier { year: 2026, day: 1, part: Part::One, } => Ok(year2026::day01::part1),
+        Identifier { year: 2026, day: 1, part: Part::Two, } => Ok(year2026::day01::part2),
         _ => Err(Error::NotImplementedError),
     }
 }
