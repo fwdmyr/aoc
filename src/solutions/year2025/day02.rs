@@ -9,7 +9,7 @@ fn parse_line(line: &str) -> Vec<(u64, u64)> {
 
 fn has_n_repeating_digits(digits: &str, n: usize) -> bool {
     debug_assert!(n > 0);
-    if digits.len() % n != 0 {
+    if !digits.len().is_multiple_of(n) {
         return false;
     }
     let ref_digit_slice = &digits[0..n];
